@@ -1,8 +1,10 @@
-##########################################################
-####  Edit of PlotDataGLMER  function  ################### 
-##########################################################
+################################################################################################
+####  Edit of PlotGLMERContinuous function to output data for seperate plotting ################ 
+################################################################################################
 
-#This script introduces a modification of the PlotDataGLMER function, which is originally part of the StatisticalModels package to make it work with the glmmTMB package.
+#This script introduces a modification of the PlotGLMERContinuous function, which is originally part of the StatisticalModels package.  
+#This modification allows the use of the renamed PlotDataGLMER_TMB function to be used with glmmTMB and to output dataframes that can be used for flexible plotting. 
+
 
 #Packages
 library(glmmTMB)
