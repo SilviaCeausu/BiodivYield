@@ -54,6 +54,6 @@ annual_precip_resampled<-resample(x =annual_precip_reproj, y = raster("4_MapSPAM
 
 
 t.end <- Sys.time()
-print(round(t.end - t.start), 0)
+print(round(t.end - t.start, 0))
 
 sink()
