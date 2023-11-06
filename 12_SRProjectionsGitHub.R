@@ -22,8 +22,9 @@ library(patchwork)
 source("00a_Functions14092023.R")
 source("00d_GLMERSelect_weights15062021.R")
 source("00e_PlotDataGLMER_TMB11072023.R")
+source("00g_GlmmTMB_predict_edit.R")
 source(system.file("other_methods","influence_mixed.R", package="glmmTMB"))
-source("glmmTMB_predict_edit.R")
+
 
 dataDir <- "12_ProjectionsDataframes/"
 SRmodelDir <- "7_SpeciesRichnessModelOutputs/"
