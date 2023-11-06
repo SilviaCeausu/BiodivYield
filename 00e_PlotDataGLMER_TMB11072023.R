@@ -1,3 +1,16 @@
+##########################################################
+####  Edit of PlotDataGLMER  function  ################### 
+##########################################################
+
+#This script introduces a modification of the PlotDataGLMER function, which is originally part of the StatisticalModels package to make it work with the glmmTMB package.
+
+#Packages
+library(glmmTMB)
+library(predictsFunctions)
+library(StatisticalModels)
+
+
+
 PlotDataGLMER_TMB<-function(model, data, effects, byContEffect = NULL, otherContEffects = character(0), 
                                   otherFactors = character(0), xlab, ylab, byFactor = NULL, 
                                   zlab = NULL, outDir = NULL, logLink = "n", plotRug = FALSE, 
