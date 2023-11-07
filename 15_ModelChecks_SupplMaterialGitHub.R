@@ -19,7 +19,7 @@ RCARdataDir <- "9_RCARModelOutputs/"
 # RCARoutDir <- "9_RCARModelOutputs/GraphAndTables/"
 
 
-outDir <- "11_Supporting_figures/"
+outDir <- "12_Supporting_figures/"
 
 if(!dir.exists(outDir)) dir.create(outDir)
 
