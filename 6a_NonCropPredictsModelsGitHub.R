@@ -29,10 +29,10 @@ library(car)
 library(stats)
 
 #run my functions
-source("00c_PlotGLMERFactor_edit19042023.R")
 source("00a_Functions14092023.R")
-source("GLMERSelect_TMB14062021.R")
-source("PlotDataGLMER_TMB03112021.R")
+source("00b_GLMERSelect_TMB.R")
+source("00c_PlotGLMERFactor_edit19042023.R")
+source("00e_PlotDataGLMER_TMB11072023.R")
 source(system.file("other_methods","influence_mixed.R", package="glmmTMB"))
 
 ######################
