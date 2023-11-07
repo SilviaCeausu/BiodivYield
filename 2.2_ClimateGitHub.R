@@ -51,6 +51,6 @@ annual_precip_reproj <- projectRaster(annual_precip, crs = MyCRS, filename = pas
 
 
 t.end <- Sys.time()
-print(round(t.end - t.start), 0)
+print(round(t.end - t.start, 0))
 
 sink()
