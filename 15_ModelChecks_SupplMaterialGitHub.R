@@ -25,7 +25,7 @@ if(!dir.exists(outDir)) dir.create(outDir)
 
 
 
-#sink(paste0(outdir,"log.txt"))
+sink(paste0(outdir,"log.txt"))
 
 t.start <- Sys.time()
 
@@ -153,9 +153,9 @@ resp_var_list <- c(rep("Species_richness", 4),
 
 # ## Check for spatial autocorrelation
 # NOT WORKING YET #
-model.res <- residuals(mod)
-dist.mat <- as.matrix(distGeo(p1 = as.matrix(mod.data[,c("Longitude_WGS84", "Latitude_WGS84")]), p2 = as.matrix(mod.data[,c("Longitude_WGS84", "Latitude_WGS84")])))
-dist.mat.inv <- 1/dist.mat
+#model.res <- residuals(mod)
+#dist.mat <- as.matrix(distGeo(p1 = as.matrix(mod.data[,c("Longitude_WGS84", "Latitude_WGS84")]), p2 = as.matrix(mod.data[,c("Longitude_WGS84", "Latitude_WGS84")])))
+#dist.mat.inv <- 1/dist.mat
 
 
 
