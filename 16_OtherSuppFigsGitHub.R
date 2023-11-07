@@ -33,7 +33,7 @@ SRdataDir <- "7_SpeciesRichnessModelOutputs/"
 AbdataDir <- "8_AbundanceModelOutputs/"
 RCARdataDir <- "9_RCARModelOutputs/"
 
-outDir <- "11_Supporting_figures/"
+outDir <- "12_Supporting_figures/"
 
 if(!dir.exists(outDir)) dir.create(outDir)
 
