@@ -113,6 +113,6 @@ writeRaster(crop_divH, filename = paste0(outDir, "CropShannon.tif"), overwrite=T
 
 
 t.end <- Sys.time()
-print(round(t.end - t.start), 0)
+print(round(t.end - t.start, 0))
 
 sink()
