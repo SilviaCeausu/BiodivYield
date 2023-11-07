@@ -39,6 +39,6 @@ hum_occ_resampled<-resample(x = hum_occ_reproj, y = raster("3_EarthStatModels/3.
 
 
 t.end <- Sys.time()
-print(round(t.end - t.start), 0)
+print(round(t.end - t.start, 0))
 
 sink()
