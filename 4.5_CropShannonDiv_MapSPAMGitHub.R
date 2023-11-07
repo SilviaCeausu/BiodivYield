@@ -4,9 +4,6 @@
 
 #This script tales the Shannon diversity based on the EarthStat crop data and resamples it to the MapSPAM data and prepares it for use in the MapSPAM models
 
-rm(list = ls())
-gc()
-
 dataDir <- "3_EarthStatModels/3.4_CropsShannonDiversity/"
 
 outDir <- "4_MapSPAMModels/4.5_CropsShannonDiversity/"
@@ -32,6 +29,6 @@ crop_divH_resampled<-resample(x = crop_divH, y = raster("4_MapSPAMModels/4.2_Map
 
 
 t.end <- Sys.time()
-print(round(t.end - t.start), 0)
+print(round(t.end - t.start, 0))
 
 sink()
