@@ -90,7 +90,9 @@ for (year in years){
     } 
     }
 
+t.end <- Sys.time()
 print(round(t.end - t.start, 0))
+
 sink()
 
 
