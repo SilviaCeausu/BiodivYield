@@ -90,6 +90,7 @@ for (year in years){
     } 
     }
 
+print(round(t.end - t.start, 0))
 sink()
 
 
