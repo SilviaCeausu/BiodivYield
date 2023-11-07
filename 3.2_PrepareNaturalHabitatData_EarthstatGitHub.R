@@ -45,6 +45,6 @@ per_nat3x3_diff<-per_nat3x3 - per_nat_resampled
 writeRaster(per_nat3x3_diff, filename = paste0(outDir, "/per_nat3x3_diff.tif"), overwrite=TRUE)
 
 t.end <- Sys.time()
-print(round(t.end - t.start), 0)
+print(round(t.end - t.start, 0))
 
 sink()
