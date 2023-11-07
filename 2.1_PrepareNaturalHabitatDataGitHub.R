@@ -43,6 +43,6 @@ writeRaster(per_nat_reproj, filename = paste0(outDir, "/per_nat.tif"), overwrite
 #calculate average natural habitat in buffer
 
 t.end <- Sys.time()
-print(round(t.end - t.start), 0)
+print(round(t.end - t.start, 0))
 
 sink()
