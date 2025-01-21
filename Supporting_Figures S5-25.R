@@ -7,12 +7,12 @@
 # In this scripts, model checks are carried out and plots presented in as supplementary material generated.
 
 # directories
-NonCropdataDir <- "6_Non-cropModelOutputs/"
-SRdataDir <- "7_SpeciesRichnessModelOutputs/"
-AbdataDir <- "8_AbundanceModelOutputs/"
-RCARdataDir <- "9_RCARModelOutputs/"
+NonCropdataDir <- "../results/6_Non-cropModelOutputs/"
+SRdataDir <- "../results/7_SpeciesRichnessModelOutputs/"
+AbdataDir <- "../results/8_AbundanceModelOutputs/"
+RCARdataDir <- "../results/9_RCARModelOutputs/"
 
-outDir <- "Supporting_figures/"
+outDir <- "../results/Supporting_figures/"
 
 if(!dir.exists(outDir)) dir.create(outDir)
 
