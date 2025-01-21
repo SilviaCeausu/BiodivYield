@@ -4,10 +4,10 @@
 
 #This script prepares MapSPAM data for analysis
 
-dataDir <- "0_data/MapSPAM/"
+dataDir <- "../data/MapSPAM/"
 
-outDir_EarthStatModels <- "3_EarthStatModels/"
-outDir <- "3_EarthStatModels/3.7_MapSPAMData/"
+outDir_EarthStatModels <- "../results/3_EarthStatModels/"
+outDir <- "../results/3_EarthStatModels/3.7_MapSPAMData/"
 
 if(!dir.exists(outDir_EarthStatModels)) dir.create(outDir_EarthStatModels)
 if(!dir.exists(outDir)) dir.create(outDir)

@@ -4,11 +4,11 @@
 
 #This script prepares the percentage natural habitat data for analysis
 
-dataDir <- "0_data/"
+dataDir <- "../data/"
 
 
-outDir_NonCropModels <- "2_NonCropModels/"
-outDir <- "2_NonCropModels/2.1_NaturalHabitat/"
+outDir_NonCropModels <- "../results/2_NonCropModels/"
+outDir <- "../results/2_NonCropModels/2.1_NaturalHabitat/"
 
 if(!dir.exists(outDir_NonCropModels)) dir.create(outDir_NonCropModels)
 if(!dir.exists(outDir)) dir.create(outDir)

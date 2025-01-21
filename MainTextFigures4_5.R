@@ -5,11 +5,11 @@
 ############################################################
 #This script creates the figures 1a and b, 3, 4 and 5. 
 
-SRdataDir <- "11_SpeciesRichnessProjections/"
-AbdataDir <- "12_AbundanceProjections/"
-RCARdataDir <- "13_RCARProjections/"
+SRdataDir <- "../results/10_SpeciesRichnessProjections/"
+AbdataDir <- "../results/11_AbundanceProjections/"
+RCARdataDir <- "../results/12_RCARProjections/"
 
-outDir <- "MainTextFigures/"
+outDir <- "../results/MainTextFigures/"
 
 if(!dir.exists(outDir)) dir.create(outDir)
 
@@ -30,10 +30,6 @@ library(ggpubr)
 
 #run my functions
 source("00a_Functions.R")
-#source("00c_GLMERSelect_weights.R")
-#source("00d_PlotDataGLMER_TMB.R")
-#source("00e_GlmmTMB_predict_edit.R")
-#source(system.file("other_methods","influence_mixed.R", package="glmmTMB"))
 
 #upload projections data
 #SPECIES RICHNESS

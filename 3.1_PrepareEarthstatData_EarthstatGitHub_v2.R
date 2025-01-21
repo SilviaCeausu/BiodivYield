@@ -4,11 +4,11 @@
 
 #This script prepares the EarthStat data for analysis
 
-dataDir <- "0_data/EarthStat"
-yieldGapDir <-  "0_data/yield_gaps"
+dataDir <- "../data/EarthStat"
+yieldGapDir <-  "../data/yield_gaps"
 
-outDir_EarthStatModels <- "3_EarthStatModels/"
-outDir <- "3_EarthStatModels/3.1_EarthStat/"
+outDir_EarthStatModels <- "../results/3_EarthStatModels/"
+outDir <- "../results/3_EarthStatModels/3.1_EarthStat/"
 
 if(!dir.exists(outDir_EarthStatModels)) dir.create(outDir_EarthStatModels)
 if(!dir.exists(outDir)) dir.create(outDir)

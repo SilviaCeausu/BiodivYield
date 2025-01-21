@@ -5,31 +5,19 @@
 
 #This script creates the data frames that will be used for the statistical models based on the EarthStat and MapSPAM data
 
-dataDir <- "6_Non-cropModelOutputs/"
-outDir <- "Supporting_figures/"
+dataDir <- "../results/5_Non-cropModelOutputs/"
+outDir <- "../results/Supporting_figures/"
 
 
 if(!dir.exists(outDir)) dir.create(outDir)
 
 
-
 #Packages
-#library(predictsFunctions)
-#library(StatisticalModels)
-#library(scales)
-#library(performance)
-#library(influence.ME)
-#library(glmmTMB)
-#library(car)
-#library(stats)
-#library(ggplot2)
 
 #run my functions
 source("00a_Functions.R")
 source("00d_PlotDataGLMER_TMB.R")
-#source("00b_GLMERSelect_TMB.R")
 source("00f_PredictGLMERRandIter.R")
-#source(system.file("other_methods","influence_mixed.R", package="glmmTMB"))
 
 ######################
 ######################

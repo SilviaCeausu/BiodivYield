@@ -4,10 +4,10 @@
 
 #This script prepares the human occupation data for analysis
 
-dataDir <- "0_data/"
+dataDir <- "../data/"
 
-outDir_EarthStatModels <- "3_EarthStatModels/"
-outDir <- "3_EarthStatModels/3.5_HumanOccupation/"
+outDir_EarthStatModels <- "../results/3_EarthStatModels/"
+outDir <- "../results/3_EarthStatModels/3.5_HumanOccupation/"
 
 
 if(!dir.exists(outDir)) dir.create(outDir)

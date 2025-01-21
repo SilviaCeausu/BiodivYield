@@ -2,8 +2,8 @@
 ####          MAIN TEXT - FIG 2         ####
 ############################################
 
-dataDir <- "6_Non-cropModelOutputs/"
-outDir <- "MainTextFigures/"
+dataDir <- "../results/5_Non-cropModelOutputs/"
+outDir <- "../results/MainTextFigures/"
 
 if(!dir.exists(outDir)) dir.create(outDir)
 
@@ -11,8 +11,6 @@ if(!dir.exists(outDir)) dir.create(outDir)
 library(predictsFunctions)
 library(StatisticalModels)
 library(scales)
-library(performance)
-library(influence.ME)
 library(glmmTMB)
 library(car)
 library(stats)
@@ -20,7 +18,7 @@ library(stats)
 #run my functions
 source("00a_Functions.R")
 source("00b_GLMERSelect_TMB.R")
-source("GitHub/00f_PredictGLMERRandIter.R")
+source("00f_PredictGLMERRandIter.R")
 source(system.file("other_methods","influence_mixed.R", package="glmmTMB"))
 
 #data upload - objects that contain the best model, the data used to run the model, the selection statistics and the best model formula

@@ -4,9 +4,9 @@
 
 #This script prepares the Epic_BOKU data for analysis
 
-dataDir <- "0_data/EPIC_BOKU_ISIMIP2a/"
+dataDir <- "../data/EPIC_BOKU_ISIMIP2a/"
 
-outDir <- "3_EarthStatModels/3.3_Epic_BOKU/"
+outDir <- "../results/3_EarthStatModels/3.3_Epic_BOKU/"
 
 if(!dir.exists(outDir)) dir.create(outDir)
 

@@ -6,10 +6,10 @@
 #This script prepares the climate data for analysis
 
 
-dataDir <- "0_data/climate/"
+dataDir <- "../data/climate/"
 
-outDir_EarthStatModels <- "3_EarthStatModels/"
-outDir <- "3_EarthStatModels/3.6_Climate/"
+outDir_EarthStatModels <- "../results/3_EarthStatModels/"
+outDir <- "../results/3_EarthStatModels/3.6_Climate/"
 
 if(!dir.exists(outDir)) dir.create(outDir)
 

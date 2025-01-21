@@ -4,9 +4,9 @@
 
 #This script creates the data frames that will be used for the projections of the statistical models based on the EarthStat and MapSPAM data
 
-dataDir <- "0_data/"
+dataDir <- "../data/"
 
-outDir <- "3_EarthStatModels/3.8_GeographicRegions_Projections/"
+outDir <- "../results/3_EarthStatModels/3.8_GeographicRegions_Projections/"
 
 if(!dir.exists(outDir)) dir.create(outDir)
 

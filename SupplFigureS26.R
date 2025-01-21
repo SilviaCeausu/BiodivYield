@@ -4,12 +4,12 @@
 #                                                          #
 ############################################################
 
-SRdataDir <- "7_SpeciesRichnessModelOutputs/"
-AbdataDir <- "8_AbundanceModelOutputs/"
-RCARdataDir <- "9_RCARModelOutputs/"
+SRdataDir <- "../results/6_SpeciesRichnessModelOutputs/"
+AbdataDir <- "../results/7_AbundanceModelOutputs/"
+RCARdataDir <- "../results/8_RCARModelOutputs/"
 
 
-outDir <- "Supporting_figures/"
+outDir <- "../results/Supporting_figures/"
 
 if(!dir.exists(outDir)) dir.create(outDir)
 
@@ -17,27 +17,7 @@ if(!dir.exists(outDir)) dir.create(outDir)
 MyCRS <- "+proj=cea +lon_0=0 +lat_ts=30 +x_0=0 +y_0=0 +datum=WGS84 +ellps=WGS84 +units=m +no_defs"
 
 #Packages
-library(raster)
-library(sp)
-library(predictsFunctions)
-library(StatisticalModels)
-library(ncdf4)
-library(scales)
-library(performance)
-library(influence.ME)
-library(glmmTMB)
-library(car)
-library(stats)
-library(unikn)
-library(tidyr)
-library(ggplot2)
-library(MuMIn)
-library(stringi)
-library(patchwork)
-library(maps)
-library(cowplot)
 library(gplots)
-library(plyr)
 
 #run my functions
 source("00a_Functions.R")

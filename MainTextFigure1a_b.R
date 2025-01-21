@@ -5,9 +5,9 @@
 ############################################################
 #This script creates the figures 1a and b, 3, 4 and 5. 
 
-SRdataDir <- "7_SpeciesRichnessModelOutputs/"
-AbdataDir <- "8_AbundanceModelOutputs/"
-RCARdataDir <- "9_RCARModelOutputs/"
+SRdataDir <- "../results/6_SpeciesRichnessModelOutputs/"
+AbdataDir <- "../results/7_AbundanceModelOutputs/"
+RCARdataDir <- "../results/8_RCARModelOutputs/"
 
 outDir <- "MainTextFigures/"
 
@@ -27,8 +27,8 @@ library(plyr)
 library(ggpubr)
 
 #upload data
-NonCropSRmodel <- readRDS("6_Non-cropModelOutputs/LandscapeCategM_SR.rds")
-PredictsData <- read.csv("5_ModelDataframes/NonCropModelDF.csv")
+NonCropSRmodel <- readRDS("../results/5_Non-cropModelOutputs/LandscapeCategM_SR.rds")
+PredictsData <- read.csv("../results/4_ModelDataframes/NonCropModelDF.csv")
 nonCropData <- merge(NonCropSRmodel[["data"]], PredictsData, by = "SSBS", all = FALSE)
 nonCropData$LandscapeType <- ifelse(nonCropData$PrimVegAgrCateg == "PV_nat_landscape" | nonCropData$PrimVegAgrCateg == "Cropland_nat_landscape", 
                                     "Natural_landscape", 

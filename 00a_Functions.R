@@ -15,6 +15,7 @@ library(scales)
 library(performance)
 library(influence.ME)
 library(flextable)
+library(stringi)
 
 
 #function ot check whether models are overdispersed. This function is the one suggested by Ben Bolker:

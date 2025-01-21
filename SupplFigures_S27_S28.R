@@ -5,32 +5,22 @@
 library(raster)
 library(sp)
 library(rgdal)
-library(predictsFunctions)
-library(StatisticalModels)
-library(ncdf4)
 library(scales)
 library(rgeos)
-library(influence.ME)
-library(glmmTMB)
-library(car)
-library(stats)
 library(maps)
 library(ggplot2)
 library(cowplot)
 library(patchwork)
-library(flextable)
 
 source("00a_Functions.R")
 
-dataDir <- "10_ProjectionsDataframes/"
+dataDir <- "../results/9_ProjectionsDataframes/"
 
-outDir <- "Supporting_figures/"
+outDir <- "../results/Supporting_figures/"
 
 if(!dir.exists(outDir)) dir.create(outDir)
 
 MyCRS <- "+proj=cea +lon_0=0 +lat_ts=30 +x_0=0 +y_0=0 +datum=WGS84 +ellps=WGS84 +units=m +no_defs"
-
-
 
 
 #upload projections data

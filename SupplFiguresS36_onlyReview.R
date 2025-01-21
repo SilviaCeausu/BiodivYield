@@ -5,12 +5,11 @@
 ###################################################################
 #Figure only presented in the reply to reviewers due to the assumptions regarding restoration involved in this modelling
 
-SRdataDir <- "11_SpeciesRichnessProjections/"
-AbdataDir <- "12_AbundanceProjections/"
-RCARdataDir <- "13_RCARProjections/"
+SRdataDir <- "../results/10_SpeciesRichnessProjections/"
+AbdataDir <- "../results/11_AbundanceProjections/"
+RCARdataDir <- "../results/12_RCARProjections/"
 
-
-outDir <- "Supporting_figures/"
+outDir <- "../results/Supporting_figures/"
 
 if(!dir.exists(outDir)) dir.create(outDir)
 

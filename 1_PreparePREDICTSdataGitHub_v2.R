@@ -5,8 +5,8 @@
 #This script prepares the original PREDICTS database for analysis and then
 #selects cropland and primary vegetation sites for analysis.
 
-dataDir <- "0_data/"
-outDir <- "1_PreparePREDICTS/"
+dataDir <- "../data/"
+outDir <- "../results/1_PreparePREDICTS/"
 
 if(!dir.exists(outDir)) dir.create(outDir)
 

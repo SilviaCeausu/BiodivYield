@@ -6,9 +6,9 @@
 ############################################################
 ############################################################
 
-dataDir <- "7_SpeciesRichnessModelOutputs/"
+dataDir <- "../results/6_SpeciesRichnessModelOutputs/"
 
-outDir <- "Supporting_figures/"
+outDir <- "../results/Supporting_figures/"
 
 if(!dir.exists(outDir)) dir.create(outDir)
 

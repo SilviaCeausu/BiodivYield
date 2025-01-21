@@ -8,9 +8,9 @@
 rm(list = ls())
 gc()
 
-dataDir <- "0_data/EarthStat/"
+dataDir <- "../data/EarthStat/"
 
-outDir <- "3_EarthStatModels/3.4_CropsShannonDiversity/"
+outDir <- "../results/3_EarthStatModels/3.4_CropsShannonDiversity/"
 #I add the EarthStat outDir here to save the area fraction files
 outDir_EarthStat <- "3_EarthStatModels/3.1_EarthStat/"
 

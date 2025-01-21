@@ -5,35 +5,20 @@
 ############################################################
 
 
-SRdataDir <- "7_SpeciesRichnessModelOutputs/"
+SRdataDir <- "../results/6_SpeciesRichnessModelOutputs/"
 
-
-outDir <- "Supporting_figures/"
+outDir <- "../results/Supporting_figures/"
 
 if(!dir.exists(outDir)) dir.create(outDir)
 
 
 #Packages
-library(predictsFunctions)
-library(StatisticalModels)
-library(ncdf4)
-library(scales)
-library(influence.ME)
-library(glmmTMB)
-library(car)
-library(stats)
-library(unikn)
-library(tidyr)
-library(MuMIn)
-library(stringi)
 library(gplots)
 
 
 #run my functions
 source("00a_Functions.R")
 source("00d_PlotDataGLMER_TMB.R")
-source("00e_GlmmTMB_predict_edit.R")
-source(system.file("other_methods","influence_mixed.R", package="glmmTMB"))
 
 #upload data
 MaizeEstimatesSR<-readRDS(paste0(SRdataDir, "MaizeEstimates_SR_NBinom.rds"))

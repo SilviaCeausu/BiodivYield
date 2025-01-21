@@ -5,26 +5,18 @@
 library(raster)
 library(sp)
 library(rgdal)
-library(predictsFunctions)
-library(StatisticalModels)
-library(ncdf4)
 library(scales)
 library(rgeos)
-library(influence.ME)
-library(glmmTMB)
-library(car)
-library(stats)
 library(maps)
 library(ggplot2)
 library(cowplot)
 library(patchwork)
-library(flextable)
 
-SRdataDir <- "11_SpeciesRichnessProjections/"
-AbdataDir <- "12_AbundanceProjections/"
-RCARdataDir <- "13_RCARProjections/"
+SRdataDir <- "../results/10_SpeciesRichnessProjections/"
+AbdataDir <- "../results/11_AbundanceProjections/"
+RCARdataDir <- "../results/12_RCARProjections/"
 
-outDir <- "Supporting_figures/"
+outDir <- "../results/Supporting_figures/"
 
 if(!dir.exists(outDir)) dir.create(outDir)
 
