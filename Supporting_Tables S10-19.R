@@ -13,13 +13,9 @@ outDir <- "../results/Supporting_tables/"
 
 #Packages
 
-library(unikn)
-library(tidyr)
 library(flextable)
-library(MuMIn)
 library(dplyr)
-library(gridGraphics)
-library(brms)
+
 
 #run my functions
 source("00a_Functions.R")
