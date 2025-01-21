@@ -4,8 +4,8 @@
 #                                                                   #
 ##%###############################################################%##
 
-dataDir <- "Supporting_figures/"
-outDir <- "Supporting_tables/"
+dataDir <- "../results/Supporting_figures/"
+outDir <- "../results/Supporting_tables/"
 
 
 if(!dir.exists(outDir)) dir.create(outDir)
