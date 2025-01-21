@@ -1,7 +1,9 @@
 # BiodivYield
 
-#The scripts are run in the order of their numbering in the title. 
+#The scripts are run according to the master_script.R.
 #The figure and table scripts can generally be run in any order after the numbered scripts except Supporting_Figures S5-25.R, which needs to be run before Supporting_Tables S20-21.R and SupplFigureS15_SRNegBinom.R. 
+
+#The paths in the scripts assume the existence of 3 directories: data, code and results. The initial working directory is the one where the code is located. 
 
 sessionInfo()
 R version 4.2.2 (2022-10-31 ucrt)
