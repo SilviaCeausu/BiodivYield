@@ -5,11 +5,11 @@
 ##%###############################################################%##
 
 # directories
-SRdataDir <- "7_SpeciesRichnessModelOutputs/"
-AbdataDir <- "8_AbundanceModelOutputs/"
-RCARdataDir <- "9_RCARModelOutputs/"
+SRdataDir <- "../results/6_SpeciesRichnessModelOutputs/"
+AbdataDir <- "../results/7_AbundanceModelOutputs/"
+RCARdataDir <- "../results/8_RCARModelOutputs/"
 
-outDir <- "Supporting_tables/"
+outDir <- "../results/Supporting_tables/"
 
 #Packages
 
