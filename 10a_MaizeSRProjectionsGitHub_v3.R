@@ -17,10 +17,10 @@ library(glmmTMB)
 source("00a_Functions.R")
 
 
-dataDir <- "../results/9_ProjectionsDataframes/"
-SRmodelDir <- "../results/6_SpeciesRichnessModelOutputs/"
+dataDir <- "9_ProjectionsDataframes/"
+SRmodelDir <- "6_SpeciesRichnessModelOutputs/"
 
-outDir <- "../results/10_SpeciesRichnessProjections/"
+outDir <- "10_SpeciesRichnessProjections/"
 
 if(!dir.exists(outDir)) dir.create(outDir)
 
