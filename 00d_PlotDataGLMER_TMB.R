@@ -6,7 +6,7 @@
 #This modification allows the use of the renamed PlotDataGLMER_TMB function to be used with glmmTMB and to output dataframes that can be used for flexible plotting. 
 #The resulting dataframes include the response variable (Species_Richness, Log_total_abundance and RCAR_55km) but their values will be 0. 
 #They are just included for the lines such as diag(mm %*% base::tcrossprod(as.matrix(vcov(model)[[1]]), mm)) to work. Otherwise, the data frame is not usable for predicting based on the model.
-#The actual predictions values are indicated by y in th4e final output. 
+#The actual predictions values are indicated by y in the final output. 
 
 
 #Packages
