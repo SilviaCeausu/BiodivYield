@@ -63,7 +63,7 @@ MaizeModelDF_EarthstatBoku_SR <- data_prep.func(resp_variable="Species_richness"
                                                          "annual_mean_temp_resampled", 
                                                          "annual_precip_resampled" 
                                                          ),
-                                    data_location = "5_ModelDataframes/MaizeModelDF_Earthstat.csv",
+                                    data_location = paste0(dataDir, "MaizeModelDF_Earthstat.csv"),
                                     model_type="Earthstat"
 )
 
