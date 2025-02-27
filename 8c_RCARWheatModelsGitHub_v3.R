@@ -63,7 +63,7 @@ WheatModelDF_EarthstatBoku_RCAR <- data_prep.func(resp_variable="RCAR_55km",
                                                                      "annual_mean_temp_resampled", 
                                                                      "annual_precip_resampled" 
                                                 ),
-                                                data_location = "5_ModelDataframes/WheatModelDF_Earthstat.csv",
+                                                data_location = paste0(dataDir, "WheatModelDF_Earthstat.csv"),
                                                 model_type="Earthstat"
 )
 
