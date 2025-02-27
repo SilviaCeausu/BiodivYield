@@ -63,7 +63,7 @@ RiceModelDF_EarthstatBoku_Ab <- data_prep.func(resp_variable="Log_total_abundanc
                                                                     "annual_mean_temp_resampled", 
                                                                     "annual_precip_resampled" 
                                                ),
-                                               data_location = "5_ModelDataframes/RiceModelDF_Earthstat.csv",
+                                               data_location = paste0(dataDir, "RiceModelDF_Earthstat.csv"),
                                                model_type="Earthstat"
 )
 
