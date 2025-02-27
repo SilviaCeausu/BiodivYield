@@ -4,6 +4,9 @@
 
 #This script introduces a modification of the PlotGLMERContinuous function, which is originally part of the StatisticalModels package.  
 #This modification allows the use of the renamed PlotDataGLMER_TMB function to be used with glmmTMB and to output dataframes that can be used for flexible plotting. 
+#The resulting dataframes include the response variable (Species_Richness, Log_total_abundance and RCAR_55km) but their values will be 0. 
+#They are just included for the lines such as diag(mm %*% base::tcrossprod(as.matrix(vcov(model)[[1]]), mm)) to work. Otherwise, the data frame is not usable for predicting based on the model.
+#The actual predictions values are indicated by y in th4e final output. 
 
 
 #Packages
@@ -23,7 +26,6 @@ PlotDataGLMER_TMB<-function(model, data, effects, byContEffect = NULL, otherCont
                             effValues = NULL # when needed to include some precise values for the effects in the model (for example increases from 3 to 4 tonnes/ha for the supplimentary material tables)
                             ) 
 {
-  print(length(effects))
   if ((length(effects) > 1) && (!is.null(byFactor))) {
     stop("If plotting by a factor is specified, only one effect can be plotted")
   }
@@ -51,26 +53,20 @@ PlotDataGLMER_TMB<-function(model, data, effects, byContEffect = NULL, otherCont
     newdat[, names(model$frame)[1]] <- 0
 
     mm <- model.matrix(terms(model), newdat)
-    class(as.matrix(vcov(model)))
-    class(mm)
     pvar1 <- diag(mm %*% base::tcrossprod(as.matrix(vcov(model)[[1]]), 
                                           mm))
     newdat$y <- mm %*% fixef(model)[["cond"]]
     
-    if(LowHighComparison){
+    if(LowHighComparison){ #create 2 different data frames for low and high levels of the focus variable - percentage of natural vegetation in my case
       newdat_low <- newdat
-      newdat_low[,LowHighVar] <- LowHighLevels[1]
+      newdat_low[,LowHighVar] <- LowHighLevels[1] #assign the low values of %natural vegetation
       mm_low <- model.matrix(terms(model), newdat_low)
-      class(as.matrix(vcov(model)))
-      class(mm_low)
       pvar1_low <- diag(mm_low %*% base::tcrossprod(as.matrix(vcov(model)[[1]]), 
                                             mm_low))
       newdat_low$y <- mm_low %*% fixef(model)[["cond"]]
       newdat_high <- newdat
-      newdat_high[,LowHighVar] <- LowHighLevels[2]
+      newdat_high[,LowHighVar] <- LowHighLevels[2]  #assign the high values of %natural vegetation
       mm_high <- model.matrix(terms(model), newdat_high)
-      class(as.matrix(vcov(model)))
-      class(mm_high)
       pvar1_high <- diag(mm_high %*% base::tcrossprod(as.matrix(vcov(model)[[1]]), 
                                                 mm_high))
       newdat_high$y <- mm_high %*% fixef(model)[["cond"]]
@@ -133,89 +129,6 @@ PlotDataGLMER_TMB<-function(model, data, effects, byContEffect = NULL, otherCont
     else {
       stop("Error: the specified log link is not supported")
     }
-  #   if (!is.null(outDir)) {
-  #     png(paste(outDir, "/", effects, " effect_", 
-  #               names(model$frame)[1], ".png", sep = ""), 
-  #         width = 22.86/2.54, height = 12.57/2.54, units = "in", 
-  #         res = 1200)
-  #   }
-  #   par(mgp = c(2.5, 1, 0))
-  #   par(mar = c(4, 4, 1, 1))
-  #   par(las = 1)
-  #   par(cex.lab = 1.5)
-  #   for (p in names(params)) {
-  #     eval(parse(text = gsub("x", p, "par(x=params$x)")))
-  #   }
-  #   if (!transformX) {
-  #     xlims <- c(min(newdat[, effects]), max(newdat[, effects]))
-  #   }
-  #   else {
-  #     xlims <- c(exp(min(newdat[, effects])), exp(max(newdat[, 
-  #                                                            effects])))
-  #   }
-  #   if (!is.null(xlim)) {
-  #     xlims <- xlim
-  #   }
-  #   if (!add) {
-  #     if (is.null(ylim)) {
-  #       if (!transformX) {
-  #         plot(-1e+05, -1e+05, xlim = xlims, ylim = c(min(newdat$yminus/yDiv), 
-  #                                                     max(newdat$yplus/yDiv)), xlab = xlab, ylab = ylab, 
-  #              main = main)
-  #       }
-  #       else {
-  #         plot(9e+99, 9e+99, xlim = xlims, ylim = c(min(newdat$yminus/yDiv), 
-  #                                                   max(newdat$yplus/yDiv)), xlab = xlab, ylab = ylab, 
-  #              log = "x", main = main)
-  #       }
-  #     }
-  #     else {
-  #       if (!transformX) {
-  #         plot(-1e+05, -1e+05, xlim = xlims, ylim = ylim, 
-  #              xlab = xlab, ylab = ylab, main = main)
-  #       }
-  #       else {
-  #         plot(9e+99, 9e+99, xlim = xlims, ylim = ylim, 
-  #              xlab = xlab, ylab = ylab, main = main, log = "x")
-  #       }
-  #     }
-  #   }
-  #   line.col <- ifelse(is.null(line.cols), "#000000", 
-  #                      line.cols[1])
-  #   if (plotUncertainty) {
-  #     if (transformX) {
-  #       X.Vec <- exp(c(newdat[, effects], max(newdat[, 
-  #                                                    effects]), rev(newdat[, effects]), min(newdat[, 
-  #                                                                                                  effects])))
-  #     }
-  #     else {
-  #       X.Vec <- c(newdat[, effects], max(newdat[, effects]), 
-  #                  rev(newdat[, effects]), min(newdat[, effects]))
-  #     }
-  #     Y.Vec <- c(newdat$yminus/yDiv, tail(newdat$yplus/yDiv, 
-  #                                         1), rev(newdat$yplus/yDiv), (newdat$yminus/yDiv)[1])
-  #     polygon(X.Vec, Y.Vec, col = paste(line.col, "33", 
-  #                                       sep = ""), border = NA)
-  #   }
-  #   if (transformX) {
-  #     points(exp(newdat[, effects]), newdat$y/yDiv, type = "l", 
-  #            col = line.col)
-  #   }
-  #   else {
-  #     points(newdat[, effects], newdat$y/yDiv, type = "l", 
-  #            col = line.col)
-  #   }
-  #   if (plotRug) {
-  #     if (transformX) {
-  #       rug(eval(substitute(exp(data$x), list(x = effects[1]))))
-  #     }
-  #     else {
-  #       rug(eval(substitute(data$x, list(x = effects[1]))))
-  #     }
-  #   }
-  #   if (!is.null(outDir)) {
-  #     dev.off()
-  #   }
     if(LowHighComparison){
       return(list(newdat = newdat, newdat_low = newdat_low, newdat_high = newdat_high))
     }else{
@@ -223,15 +136,6 @@ PlotDataGLMER_TMB<-function(model, data, effects, byContEffect = NULL, otherCont
     }
     }
   else if ((length(effects) == 1) && (!is.null(byFactor))) {
-    # if ((!is.null(line.cols)) & (length(line.cols) != length(levels(model$frame[, 
-    #                                                                             byFactor])))) {
-    #   stop("Specified colours must be of the same number as the number of factor levels")
-    # }
-    # if ((!is.null(line.types)) & (length(line.types) != length(levels(model$frame[, 
-    #                                                                               byFactor])))) {
-    #   stop("Specified line types must be of the same number as the number of factor levels")
-    # }
-    #print("here1")
     if (is.null(effValues)){
       eval(substitute(newdat <- data.frame(seq(from = min(data$x, 
                                                           na.rm = TRUE), to = max(data$x, na.rm = TRUE), length.out = 100)), 
@@ -240,9 +144,7 @@ PlotDataGLMER_TMB<-function(model, data, effects, byContEffect = NULL, otherCont
       eval(substitute(newdat <- data.frame(effValues), 
                       list(x = effects)))
     }
-    #print("here2")
     names(newdat) <- effects
-    #print("here3")
     for (i in 1:length(otherFactors)) {
       col <- names(otherFactors)[i]
       newdat[, col] <- factor(otherFactors[i], levels = levels(data[, 
@@ -253,10 +155,8 @@ PlotDataGLMER_TMB<-function(model, data, effects, byContEffect = NULL, otherCont
     yplus <- data.frame(x = newdat[, 1])
     yminus <- data.frame(x = newdat[, 1])
     for (l in levels(model$frame[, byFactor])) {
-      #if (l != "Mangroves"){
       newdat[, byFactor] <- factor(l, levels = levels(model$frame[, 
                                                                   byFactor]))
-      #}
       for (o in otherContEffects) {
         newdat[, o] <- median(data[, o][(data[, byFactor] == 
                                            l)])
@@ -376,12 +276,6 @@ PlotDataGLMER_TMB<-function(model, data, effects, byContEffect = NULL, otherCont
     }
   # }
   else if ((length(effects) == 1) && (!is.null(byContEffect))) {
-    # if ((!is.null(line.cols)) & (length(line.cols) != 3)) {
-    #   stop("Specified colours must be of the same number as the number of factor levels")
-    # }
-    # if ((!is.null(line.types)) & (length(line.types) != 3)) {
-    #   stop("Specified line types must be of the same number as the number of factor levels")
-    # }
     if (is.null(effValues)){
       eval(substitute(newdat <- data.frame(seq(from = min(data$x, 
                                                           na.rm = TRUE), to = max(data$x, na.rm = TRUE), length.out = 100)), 
@@ -496,117 +390,9 @@ PlotDataGLMER_TMB<-function(model, data, effects, byContEffect = NULL, otherCont
                                             i, ][, effects[1]], 0.025), ][, paste(i)] <- NA, 
           silent = TRUE)
     }
-  #   if (!is.null(outDir)) {
-  #     png(paste(outDir, "/", effects, " effect_", 
-  #               names(model$frame)[1], ".png", sep = ""), 
-  #         width = 22.86/2.54, height = 12.57/2.54, units = "in", 
-  #         res = 1200)
-  #   }
-  #   par(mgp = c(2.5, 1, 0))
-  #   par(mar = c(4, 4, 1, 1))
-  #   par(las = 1)
-  #   par(cex.lab = 1.5)
-  #   for (p in names(params)) {
-  #     eval(parse(text = gsub("x", p, "par(x=params$x)")))
-  #   }
-  #   if (!add) {
-  #     options(scipen = 0)
-  #     if (!transformX) {
-  #       xlims <- c(min(y$x), max(y$x))
-  #     }
-  #     else {
-  #       xlims <- c(exp(min(y$x)), exp(max(y$x)))
-  #     }
-  #     if (!is.null(xlim)) {
-  #       xlims <- xlim
-  #     }
-  #     if (is.null(ylim)) {
-  #       if (!transformX) {
-  #         plot(-99999, -99999, xlim = xlims, ylim = c(min((yminus/yDiv)[, 
-  #                                                                       -1], na.rm = TRUE), max((yplus/yDiv)[, -1], 
-  #                                                                                               na.rm = TRUE)), xlab = xlab, ylab = ylab, 
-  #              main = main)
-  #       }
-  #       else {
-  #         plot(9e+99, 9e+99, xlim = xlims, ylim = c(min((yminus/yDiv)[, 
-  #                                                                     -1], na.rm = TRUE), max((yplus/yDiv)[, -1], 
-  #                                                                                             na.rm = TRUE)), xlab = xlab, ylab = ylab, 
-  #              log = "x", main = main)
-  #       }
-  #     }
-  #     else {
-  #       if (!transformX) {
-  #         plot(-99999, -99999, xlim = xlims, ylim = ylim, 
-  #              xlab = xlab, ylab = ylab, main = main)
-  #       }
-  #       else {
-  #         plot(9e+99, 9e+99, xlim = xlims, ylim = ylim, 
-  #              xlab = xlab, ylab = ylab, log = "x", 
-  #              main = main)
-  #       }
-  #     }
-  #   }
-  #   if (is.null(line.cols)) {
-  #     cols <- rep("#000000", length(byContEffectVals))
-  #   }
-  #   else {
-  #     #      cols <- line.cols[-which(levels(model$frame[, 
-  #     #                                          byFactor]) == "Mangroves")]
-  #     cols <- line.cols
-  #   }
-  #   if (plotUncertainty) {
-  #     for (i in 1:length(byContEffectVals)) {
-  #       y.temp <- y[, c("x", paste(i))]
-  #       y.temp <- na.omit(y.temp)
-  #       yplus.temp <- yplus[, c("x", paste(i))]
-  #       yplus.temp <- na.omit(yplus.temp)
-  #       yminus.temp <- yminus[, c("x", paste(i))]
-  #       yminus.temp <- na.omit(yminus.temp)
-  #       if (transformX) {
-  #         X.Vec <- exp(c(y.temp$x, max(y.temp$x), rev(y.temp$x), 
-  #                        min(y.temp$x)))
-  #       }
-  #       else {
-  #         X.Vec <- c(y.temp$x, max(y.temp$x), rev(y.temp$x), 
-  #                    min(y.temp$x))
-  #       }
-  #       Y.Vec <- c((yminus.temp/yDiv)[, paste(i)], tail((yplus.temp/yDiv)[, 
-  #                                                                         paste(i)], 1), rev((yplus.temp/yDiv)[, paste(i)]), 
-  #                  (yminus.temp/yDiv)[, paste(i)][1])
-  #       polygon(X.Vec, Y.Vec, col = paste(cols[i], "33", 
-  #                                         sep = ""), border = NA)
-  #       i <- i + 1
-  #     }
-  #   }
-  #   i <- 1
-  #   for (i in 1:length(byContEffectVals)) {
-  #     if (transformX) {
-  #       points(exp(y$x), (y/yDiv)[, paste(i)], type = "l", 
-  #              col = cols[i], lty = ifelse(is.null(line.types), 
-  #                                          1, line.types[i]))
-  #     }
-  #     else {
-  #       points(y$x, (y/yDiv)[, paste(i)], type = "l", 
-  #              col = cols[i], lty = ifelse(is.null(line.types), 
-  #                                          1, line.types[i]))
-  #     }
-  #   }
     return(list(newdat = newdat, y = y, yplus = yplus, yminus = yminus))
   }
   else if (length(effects == 2)) {
-    # if (!is.null(outDir)) {
-    #   png(paste(outDir, "/", effects[1], " and ", 
-    #             effects[2], " effect_", names(model$frame)[1], 
-    #             ".png", sep = ""), width = 22.86/2.54, 
-    #       height = 12.57/2.54, units = "in", res = 1200)
-    # }
-    # par(mar = c(2, 2, 2, 2))
-    # par(mgp = c(2.5, 1, 0))
-    # par(las = 0)
-    # par(cex.lab = 1.5)
-    # for (p in names(params)) {
-    #   eval(parse(text = gsub("x", p, "par(x=params$x)")))
-    # }
     eval(substitute(e1 <- seq(from = min(data$x, na.rm = TRUE), 
                               to = max(data$x, na.rm = TRUE), length = 30), list(x = effects[1])))
     eval(substitute(e2 <- seq(from = min(data$x, na.rm = TRUE), 
@@ -674,45 +460,9 @@ PlotDataGLMER_TMB<-function(model, data, effects, byContEffect = NULL, otherCont
     }
     z[(zu - zl) > (quantile(z, 0.975, na.rm = TRUE) - min(quantile(z, 
                                                                    0.025, na.rm = TRUE)))] <- NA
-  #   colour <- brewer.pal(n = 11, name = "RdYlBu")
-  #   nrz <- nrow(z)
-  #   ncz <- ncol(z)
-  #   zfacet <- z[-1, -1] + z[-1, -ncz] + z[-nrz, -1] + z[-nrz, 
-  #                                                       -ncz]
-  #   facetcol <- cut(zfacet, 11)
-  #   if (plotUncertainty) {
-  #     plims = c(min(zl, na.rm = TRUE), max(zu, na.rm = TRUE))
-  #   }
-  #   else {
-  #     plims = c(min(z, na.rm = TRUE), max(z, na.rm = TRUE))
-  #   }
-  #   if (!is.null(zlim)) {
-  #     plims <- zlim
-  #   }
-  #   if (plotUncertainty) {
-  #     persp(e1, e2, zl, theta = 45, phi = 35, xlab = NA, 
-  #           ylab = NA, zlab = NA, zlim = plims, col = NA, 
-  #           border = "#CCCCCC44", axes = FALSE)
-  #     par(new = T)
-  #   }
-  #   persp(e1, e2, z, theta = 45, phi = 35, xlab = paste("\n", 
-  #                                                       xlab, sep = ""), ylab = paste("\n", ylab, 
-  #                                                                                     sep = ""), zlab = paste("\n\n", zlab, 
-  #                                                                                                             sep = ""), zlim = plims, ticktype = "detailed", 
-  #         nticks = 6, col = colour[facetcol])
-  #   if (plotUncertainty) {
-  #     par(new = T)
-  #     persp(e1, e2, zu, theta = 45, phi = 35, xlab = NA, 
-  #           ylab = NA, zlab = NA, zlim = plims, col = NA, 
-  #           border = "#CCCCCC44", axes = FALSE)
-  #   }
-  #   if (!is.null(outDir)) {
-  #     dev.off()
-  #   }
   return(list(newdat = newdat, z = z, zu= zu, zl = zl, gx = gx, gy = gy))
     }
   else {
     stop("Error: a maximum of 2 effects can be specified")
   }
   }
-  # }
