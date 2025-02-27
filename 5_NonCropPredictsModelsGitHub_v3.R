@@ -33,7 +33,7 @@ NonCropModelDF_SR<-data_prep.func(resp_variable = "Species_richness", #"Species_
                                                     "annual_mean_temp_reproj", 
                                                     "annual_precip_reproj",
                                                     "hum_occ_reproj"),
-                                      data_location = "5_ModelDataframes/NonCropModelDF.csv",
+                                      data_location = paste0(dataDir, "MaizeModelDF_Earthstat.csv"), #this dataset contains all PREDICTS data points that we are working with
                                       model_type = "non-crop"  #"MapSPAM", "Earthstat", "non-crop"
                                   ) 
 
