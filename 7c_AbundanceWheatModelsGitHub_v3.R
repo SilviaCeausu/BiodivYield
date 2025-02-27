@@ -62,7 +62,7 @@ WheatModelDF_EarthstatBoku_Ab <- data_prep.func(resp_variable="Log_total_abundan
                                                                      "annual_mean_temp_resampled", 
                                                                      "annual_precip_resampled" 
                                                 ),
-                                                data_location = "5_ModelDataframes/WheatModelDF_Earthstat.csv",
+                                                data_location = paste0(dataDir, "WheatModelDF_Earthstat.csv"),
                                                 model_type="Earthstat"
 )
 
