@@ -4,12 +4,12 @@
 #                                                          #
 ############################################################
 #This script creates the figures 1a and b, 3, 4 and 5. 
-SRdataDir <- "6_SpeciesRichnessModelOutputs/"
-AbdataDir <- "7_AbundanceModelOutputs/"
-RCARdataDir <- "8_RCARModelOutputs/"
+SRdataDir <- "../results/6_SpeciesRichnessModelOutputs/"
+AbdataDir <- "../results/7_AbundanceModelOutputs/"
+RCARdataDir <- "../results/8_RCARModelOutputs/"
 
-outDir <- "MainTextFigures/"
-SupplTablesDir <- "Supporting_tables/"
+outDir <- "../results/MainTextFigures/"
+SupplTablesDir <- "../results/Supporting_tables/"
 
 
 MyCRS <- "+proj=cea +lon_0=0 +lat_ts=30 +x_0=0 +y_0=0 +datum=WGS84 +ellps=WGS84 +units=m +no_defs"
