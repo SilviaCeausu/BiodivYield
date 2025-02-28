@@ -9,7 +9,7 @@ SRdataDir <- "../results/6_SpeciesRichnessModelOutputs/"
 AbdataDir <- "../results/7_AbundanceModelOutputs/"
 RCARdataDir <- "../results/8_RCARModelOutputs/"
 
-outDir <- "MainTextFigures/"
+outDir <- "../results/MainTextFigures/"
 
 if(!dir.exists(outDir)) dir.create(outDir)
 
