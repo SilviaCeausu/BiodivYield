@@ -2,10 +2,10 @@
 ####          MAIN TEXT - FIG 2         ####
 ############################################
 
-dataDir <- "5_Non-cropModelOutputs/"
-outDir <- "MainTextFigures/"
+dataDir <- "../results/5_Non-cropModelOutputs/"
+outDir <- "../results/MainTextFigures/"
 
-SupplTablesDir <- "Supporting_tables/"
+SupplTablesDir <- "../results/Supporting_tables/"
 
 if(!dir.exists(outDir)) dir.create(outDir)
 
