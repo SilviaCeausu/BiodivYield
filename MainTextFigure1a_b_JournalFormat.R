@@ -5,11 +5,11 @@
 ############################################################
 #This script creates the figures 1a and b, 3, 4 and 5. 
 
-SRdataDir <- "6_SpeciesRichnessModelOutputs/"
-AbdataDir <- "7_AbundanceModelOutputs/"
-RCARdataDir <- "8_RCARModelOutputs/"
+SRdataDir <- "../results/6_SpeciesRichnessModelOutputs/"
+AbdataDir <- "../results/7_AbundanceModelOutputs/"
+RCARdataDir <- "../results/8_RCARModelOutputs/"
 
-outDir <- "MainTextFigures/"
+outDir <- "../results/MainTextFigures/"
 
 if(!dir.exists(outDir)) dir.create(outDir)
 
