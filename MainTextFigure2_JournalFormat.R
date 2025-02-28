@@ -2,8 +2,10 @@
 ####          MAIN TEXT - FIG 2         ####
 ############################################
 
-dataDir <- "../results/5_Non-cropModelOutputs/"
-outDir <- "../results/MainTextFigures/"
+dataDir <- "5_Non-cropModelOutputs/"
+outDir <- "MainTextFigures/"
+
+SupplTablesDir <- "Supporting_tables/"
 
 if(!dir.exists(outDir)) dir.create(outDir)
 
@@ -488,3 +490,23 @@ RCARnontrop
 # 2.5%                              0                     -2.226115                           -4.240962                            25.79768
 # 50%                               0                     27.467522                           22.479631                            69.53106
 # 97.5%                             0                     73.655456                           58.723534                           129.36148
+
+
+#save the data for publication with the article
+SRtrop_DF <- data.frame(cbind(rownames(SRtrop), SRtrop))
+colnames(SRtrop_DF) <- c("Quantile", "PrimVeg_NaturalLandscapes", "PrimVeg_ModifiedLandscapes", "Cropland_NaturalLandscapes", "Cropland_ModifiedLandscapes")
+
+Abtrop_DF <- data.frame(cbind(rownames(Abtrop), Abtrop))
+colnames(Abtrop_DF) <- c("Quantile", "PrimVeg_NaturalLandscapes", "PrimVeg_ModifiedLandscapes", "Cropland_NaturalLandscapes", "Cropland_ModifiedLandscapes")
+
+Abnontrop_DF <- data.frame(cbind(rownames(Abnontrop), Abnontrop))
+colnames(Abnontrop_DF) <- c("Quantile", "PrimVeg_NaturalLandscapes", "PrimVeg_ModifiedLandscapes", "Cropland_NaturalLandscapes", "Cropland_ModifiedLandscapes")
+
+RCARtrop_DF <- data.frame(cbind(rownames(RCARtrop), RCARtrop))
+colnames(RCARtrop_DF) <- c("Quantile", "PrimVeg_NaturalLandscapes", "PrimVeg_ModifiedLandscapes", "Cropland_NaturalLandscapes", "Cropland_ModifiedLandscapes")
+
+RCARnontrop_DF <- data.frame(cbind(rownames(RCARnontrop), RCARnontrop))
+colnames(RCARnontrop_DF) <- c("Quantile", "PrimVeg_NaturalLandscapes", "PrimVeg_ModifiedLandscapes", "Cropland_NaturalLandscapes", "Cropland_ModifiedLandscapes")
+
+Figure2 <- list(SpeciesRichness = SRtrop_DF, AbundanceTropical = Abtrop_DF, AbundanceNontropical = Abnontrop_DF, RCARTropical = RCARtrop_DF, RCARNontropical = RCARnontrop_DF)
+write.xlsx(Figure2, file = paste0(SupplTablesDir, "Figure2.xlsx"))
