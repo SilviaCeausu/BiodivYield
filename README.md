@@ -5,6 +5,8 @@
 
 #The paths in the scripts assume the existence of 3 directories: data, code and results. The initial working directory is the one where the code is located. 
 
+#The data resulting from script 4 and used to run the statistical models in script 5, 6a, 6b, 6c, 6d, 7a, 7b, 7c, 7d, 8a, 8b, 8c, 8d can be downloaded from: https://figshare.com/articles/dataset/Datasets_used_for_modelling_the_impact_of_land_conversion_yield_on_biodiversity_for_the_article_Geography_and_availability_of_natural_habitat_determine_whether_cropland_intensification_or_expansion_is_more_detrimental_to_biodiversity_/28592393. 
+
 sessionInfo()
 R version 4.2.2 (2022-10-31 ucrt)
 Platform: x86_64-w64-mingw32/x64 (64-bit)
